@@ -1,0 +1,40 @@
+{
+  "model_id": "CBCT_2P5D_DF_RESEARCH_v1_1_20261022",
+  "architecture": "3D LP plane network + differentiable3slice MPR +2D DF endpoint/classification network",
+  "ensemble": "fixed arithmetic mean ofD/F lengths andD/F probabilities from5final models;no sign TTA;no calibration",
+  "decisions": {
+    "D": "mean endpoint chord>2.0mm",
+    "F": "mean sigmoid probability>=0.5"
+  },
+  "frozen_files": {
+    "ENVIRONMENT.json": "4a62255c300cd16591a37939283c93c4d3d5ac78e9427ccb276ce569ad67488a",
+    "predict_full_cbct.py": "bb07644189382a163a77c54366c58974e42add172568acd361b235ca6ecc7034",
+    "predict_roi.py": "5b276f16b3a3c37e433c263a436a9a65e743ed26fc6fdf315ba4741cdb1a94f7",
+    "requirements.txt": "81c7b99b40fff864513e51a77e87eeece1820fb9a388a70fa69cde95866650ea",
+    "detectors/fold0_legacy_inference.pt": "7df2fda1c822f8824f14745b8aff904d2484358c1ab95cc8c164d60e992815de",
+    "detectors/fold1_legacy_inference.pt": "c43e6bc13f6b4db00c1de4a2b4767d35cdc8b9b473cb998eda5708c64a73afab",
+    "detectors/fold2_legacy_inference.pt": "9537060f067f0b49ba872ed802c72c254a0dcfda908a905e6742844f190add69",
+    "detectors/fold3_legacy_inference.pt": "7cb8a9295cb5ef85d4ed776b6b60b1953565ace12fcb3403a427b4fedaf0dfde",
+    "detectors/fold4_legacy_inference.pt": "66eab70f875ee9b560a2a9dd87555aad94a70e7141b5fe6fe82aea84b8fbec8c",
+    "weights/fold0_epoch80_inference.pt": "8fc0743048eb09f0ebff9ead83823e49161dfd0e9cd0bed5e5422a137c6267c4",
+    "weights/fold1_epoch80_inference.pt": "98a0ff5210f9667fa00f78abed27df8a680e601c198904427c8acd3f477397cb",
+    "weights/fold2_epoch80_inference.pt": "b0cf282b37b7de04425e2f2011bd50753648ac381c77d61a9be8ce6c25378042",
+    "weights/fold3_epoch80_inference.pt": "9692efa309351108f0523d7ebef28651f322fed8b9ddc7f56901e7772b9804cf",
+    "weights/fold4_epoch80_inference.pt": "78533109770974ace00712a89c58c691aea016e4156c49aa782dc803ad06225f",
+    "src/cbct_dfn/advanced_models.py": "cc833fb70ad1b7b17da98f60dab2774c2b2d00777b7e76524e8ba5b6ab67e16f",
+    "src/cbct_dfn/canonical_e2e_inference.py": "e611da7b5e452b4db43c0838f9c985abc2b2e3dbec9af57d7c8bb78461570a9c",
+    "src/cbct_dfn/cascade_geometry_audit.py": "d1d8b5a8ddf818934ff9c5ad4ad9cdcb3f9334de7e25eee3f89216204158cf01",
+    "src/cbct_dfn/config.py": "d7d985fd53baa11fde76aa61a08c8daea9b3330eb477fe8d58a8763e09ab105e",
+    "src/cbct_dfn/constants.py": "47f2c6bdc368305fbf17bca22f39a3937efbab29b174e3b1b128aee33b8687f2",
+    "src/cbct_dfn/dicom_io.py": "c8427cc36d553e1cfd7110f926fbe5348783f94448fcb48a9a8f505ce30b9a29",
+    "src/cbct_dfn/geometry.py": "71daf85f90d7334687c4653f00f6c59a4e5d2f57f4a85f9084ee7ec133a3a281",
+    "src/cbct_dfn/image_only_cascade.py": "7c76a407df9769a30f2e02fc1ef5a5e8a7a82e78ee4f1cc069a6050ca26d400d",
+    "src/cbct_dfn/models.py": "11f87fe21ae39f60d22dd027834615b728105d09b5f7d8c310b7f31bbe06e13b",
+    "src/cbct_dfn/poststep4.py": "e6e82ee92d2d6f79ddbb4522a2835af4cbbb5a077f15de93e4499cbd0f6ec064",
+    "src/cbct_dfn/poststep4_models.py": "fe499dd080177ff9cab7709beb962270caf81d033d61a8ff5628fb73120610b4",
+    "src/cbct_dfn/preprocess.py": "b77821cc8bcc3e30eb63c900d1f5937d00f374747ba3a8dc128d4e390c17e619",
+    "src/cbct_dfn/shared_e2e_inference_v2_20260810.py": "1ac6943ad7cf7d14817003277fb40e3bf2342eb14150094dc3b5ae468b1c3e93",
+    "src/cbct_dfn/utils.py": "bf532f3c5ddf5348a0daa610cfded890c8f4d35958f1f29b2a713270ae5b0b57",
+    "src/cbct_dfn/__init__.py": "191d20083d0d32e0d4fd17f0bc6db8ab427459e6078b72f59491c38877ffe501"
+  }
+}

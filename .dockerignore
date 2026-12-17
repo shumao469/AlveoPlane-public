@@ -1,0 +1,12 @@
+.git
+.venv
+**/__pycache__
+**/*.pt
+**/*.zip
+**/*.nii
+**/*.nii.gz
+**/*.dcm
+private
+data
+outputs
+desktop

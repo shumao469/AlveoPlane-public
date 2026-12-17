@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env*
+data/
+private/
+outputs/
+*.nii
+*.nii.gz
+*.dcm
+*.xlsx
+*.pt
+*.npz
+*.zip

@@ -1,0 +1,8 @@
+services:
+  alveoplane:
+    build: .
+    ports:
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - ./model/weights:/app/model/weights:ro
+      - ./model/detectors:/app/model/detectors:ro
