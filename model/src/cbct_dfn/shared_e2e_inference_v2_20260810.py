@@ -74,3 +74,4 @@ def forward_batch(
     result["shared_forward_api"] = "cbct_shared_e2e_inference_v2_20260810"
     result["forward_mode"] = mode
     return result
+

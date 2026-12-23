@@ -29,8 +29,9 @@ namespace AlveoPlaneDesktop {
             AddField(grid,3,"CBCT volume",image,delegate { using(var d=new OpenFileDialog()) { d.Filter="CBCT volumes|*.nii;*.nii.gz;*.nrrd|All files|*.*"; if(d.ShowDialog()==DialogResult.OK) { image.Text=d.FileName; if(output.Text=="") output.Text=Path.Combine(Path.GetDirectoryName(d.FileName),Path.GetFileNameWithoutExtension(d.FileName)+"_predictions.json"); } } });
             AddField(grid,4,"Output JSON",output,delegate { using(var d=new SaveFileDialog()) { d.Filter="JSON|*.json"; d.OverwritePrompt=false; if(d.ShowDialog()==DialogResult.OK) output.Text=d.FileName; } });
             grid.Controls.Add(new Label {Text="Device", Dock=DockStyle.Fill, TextAlign=ContentAlignment.MiddleLeft},0,5);
-            device.DropDownStyle=ComboBoxStyle.DropDownList; device.Items.AddRange(new object[]{"cpu","cuda:0"}); device.SelectedIndex=0; device.Dock=DockStyle.Fill; grid.Controls.Add(device,1,5);
+            device.DropDownStyle=ComboBoxStyle.DropDownList; device.Items.AddRange(new object[]{"cpu","cuda:0","cuda:1"}); device.SelectedIndex=0; device.Dock=DockStyle.Fill; grid.Controls.Add(device,1,5);
             run.Text="Run inference"; run.Dock=DockStyle.Fill; run.Click+=StartInference; grid.Controls.Add(run,1,6);
+            var openSlicer = new Button {Text="Slicer", Dock=DockStyle.Fill}; openSlicer.Click+=OpenSlicer; grid.Controls.Add(openSlicer,2,6);
             log.Multiline=true; log.ReadOnly=true; log.ScrollBars=ScrollBars.Vertical; log.Dock=DockStyle.Fill; grid.Controls.Add(log,0,7); grid.SetColumnSpan(log,3);
         }
         static void AddField(TableLayoutPanel grid,int row,string label,TextBox box,Action browse) {
@@ -55,7 +56,7 @@ namespace AlveoPlaneDesktop {
         }
         void StartInference(object sender,EventArgs e) {
             try {
-                string script=Path.Combine(root.Text,"model","predict_full_cbct.py");
+                string script=Path.Combine(root.Text,"model","run_integrated.py");
                 if(!File.Exists(script) || !File.Exists(image.Text) || String.IsNullOrWhiteSpace(output.Text) || File.Exists(output.Text))
                     throw new InvalidOperationException("Select a valid repository and CBCT, and a new output file.");
                 var info=new ProcessStartInfo { FileName=python.Text, WorkingDirectory=root.Text,
@@ -68,6 +69,28 @@ namespace AlveoPlaneDesktop {
                 p.Exited+=delegate { int code=p.ExitCode; Append("Process exit code: "+code); if(!IsDisposed && IsHandleCreated) BeginInvoke((Action)delegate { run.Enabled=true; }); };
                 log.Clear(); run.Enabled=false; p.Start(); p.BeginOutputReadLine(); p.BeginErrorReadLine();
             } catch(Exception ex) { run.Enabled=true; MessageBox.Show(ex.Message,"AlveoPlane"); }
+        }
+        void OpenSlicer(object sender,EventArgs e) {
+            try {
+                string slicer = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Slicer 5.10.0", "Slicer.exe");
+                if(!File.Exists(slicer)) {
+                    using(var dialog = new OpenFileDialog()) {
+                        dialog.Title="Select Slicer.exe"; dialog.Filter="Slicer executable|Slicer.exe";
+                        if(dialog.ShowDialog()!=DialogResult.OK) return;
+                        slicer=dialog.FileName;
+                    }
+                }
+                string module=Path.Combine(root.Text,"slicer");
+                string startup=Path.Combine(module,"auto_open.py");
+                if(!File.Exists(startup) || !File.Exists(Path.Combine(module,"AlveoPlaneReview.py")))
+                    throw new InvalidOperationException("Select the packaged repository with its slicer folder.");
+                var info=new ProcessStartInfo { FileName=slicer, WorkingDirectory=root.Text,
+                    Arguments="--no-splash --additional-module-paths "+Quote(module)+" --python-script "+Quote(startup),
+                    UseShellExecute=false };
+                if(File.Exists(image.Text)) info.EnvironmentVariables["ALVEOPLANE_REVIEW_IMAGE"]=image.Text;
+                if(File.Exists(output.Text)) info.EnvironmentVariables["ALVEOPLANE_REVIEW_JSON"]=output.Text;
+                Process.Start(info);
+            } catch(Exception ex) { MessageBox.Show(ex.Message,"Slicer integration"); }
         }
     }
     static class Program {

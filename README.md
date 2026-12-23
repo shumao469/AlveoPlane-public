@@ -51,6 +51,10 @@ The archive supplies `model/weights/` and `model/detectors/`. The predictor veri
 
 Open http://127.0.0.1:8501. Upload an authorized, de-identified scalar 3D NIfTI or NRRD with verified spacing and orientation, select a device, and download the prediction JSON. The server processes the uploaded volume locally. Use an approved network boundary for any remote access.
 
+## Windows and 3D Slicer integration
+
+The Windows launcher runs full-volume inference and exports source-bound physical endpoints. Open Slicer from the launcher to review FDI anchors, the selected fold's diagnostic plane, adjacent sections and D/F endpoints. The [Windows and Slicer guide](docs/WINDOWS_SLICER_ZH.md) describes installation and review. The [same-case demonstration guide](docs/DEMO.md) describes local rendering.
+
 ## Windows x64
 
 [Download AlveoPlane.exe](https://github.com/shumao469/AlveoPlane-public/releases/latest/download/AlveoPlane.exe) or use `desktop/AlveoPlane.exe` in the repository. Keep the executable in the `desktop` directory or select the repository root in the launcher. The launcher requires the Python environment and authorized weights above. Select the Python executable, CBCT file and a new output JSON path, then run inference.
