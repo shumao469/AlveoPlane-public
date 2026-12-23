@@ -2,7 +2,7 @@
 
 An anatomy-guided 2.5D CBCT research pipeline for anterior alveolar dehiscence (D) and fenestration (F). It combines 3D tooth-slot localization, diagnostic-plane estimation, differentiable multiplanar reconstruction and endpoint-based measurement.
 
-**Research only.** This software is not validated for autonomous clinical diagnosis. Automatic plane placement, long-D measurements and F detection require expert review. Missing teeth and incomplete fields of view are not automatically adjudicated.
+**Research use only.** Expert review is required for plane placement, long-D measurements and F detection, including assessment of missing teeth and field-of-view coverage. Independent clinical validation remains to be established.
 
 ## Architecture
 
@@ -17,7 +17,7 @@ flowchart LR
     G --> H[Five-pair ensemble and JSON]
 ```
 
-The default ensemble averages five detector/student pairs. D is positive when the mean endpoint chord exceeds 2 mm. F is positive at a mean probability of 0.5 or higher. The detector's patient-level training ancestry is unproven.
+The default ensemble averages five detector/student pairs. D is positive when the mean endpoint chord exceeds 2 mm. F is positive at a mean probability of 0.5 or higher. Patient-level detector training ancestry requires further confirmation.
 
 ## Install
 
@@ -33,7 +33,7 @@ For GPU inference install the PyTorch build appropriate for your driver from [Py
 
 ## Weights
 
-Model weights are not included in this public code repository. Obtain the authorized `AlveoPlane_weights_v0.1.zip` from the repository owner. Verify its SHA-256 and extract it into the repository root.
+Model weights are distributed separately. Obtain the authorized `AlveoPlane_weights_v0.1.zip` from the repository owner. Verify its SHA-256 and extract it into the repository root.
 
 ```powershell
 Get-FileHash .\AlveoPlane_weights_v0.1.zip -Algorithm SHA256
@@ -49,7 +49,7 @@ The archive supplies `model/weights/` and `model/detectors/`. The predictor veri
 .\.venv\Scripts\python.exe -m streamlit run web/app.py --server.address 127.0.0.1
 ```
 
-Open http://127.0.0.1:8501. Upload an authorized, de-identified scalar 3D NIfTI or NRRD with verified spacing and orientation, select a device, and download the prediction JSON. The server processes the uploaded volume locally. Do not expose the app to an unapproved network.
+Open http://127.0.0.1:8501. Upload an authorized, de-identified scalar 3D NIfTI or NRRD with verified spacing and orientation, select a device, and download the prediction JSON. The server processes the uploaded volume locally. Use an approved network boundary for any remote access.
 
 ## Windows x64
 
@@ -63,7 +63,7 @@ Rebuild the launcher with `.\desktop\build.ps1` on Windows with the .NET Framewo
 .\.venv\Scripts\python.exe model/predict_full_cbct.py --image "D:\data\volume.nii.gz" --output-json "D:\results\predictions.json" --device cpu
 ```
 
-The output file must not exist. Add `--fold 0` through `--fold 4` to inspect one model pair. Omit it for the fixed ensemble.
+Choose a new output file path. Add `--fold 0` through `--fold 4` to inspect one model pair. Omit it for the fixed ensemble.
 
 ## Container
 
@@ -71,4 +71,4 @@ After extracting weights, run `docker compose up --build`. Open http://127.0.0.1
 
 ## Scope and rights
 
-This distribution contains inference code and interfaces. It excludes patient images, clinical annotation tables, individual predictions and model weights. Clinical validation, patient independence and authorization for any use of the weights require separate review. All rights are reserved unless the owner grants permission.
+This distribution contains inference code and interfaces. Access to patient images, clinical annotation tables, individual predictions and model weights is governed separately. Clinical validation, patient independence and authorization for any use of the weights require separate review. All rights are reserved unless the owner grants permission.
